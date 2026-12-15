@@ -23,7 +23,7 @@ Checklist is currently only for Deltarune (first game on the list). More will be
   - ~~Find a way to collect Bandcamp track ids in bulk~~
 - ~~Song playback using YouTube widget if not available on Bandcamp~~
 - ~~ogg playback from stored files~~
-- Switch index.html to game selection page
+- ~~Switch index.html to game selection page~~
 
 Possible tweaks:
 - Slider for round selection
