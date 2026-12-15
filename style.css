@@ -89,7 +89,7 @@ aside #menu * {
     z-index: 10;
 }
 p {
-    max-height: 200px;
+    line-height: 1.2;
     display: block;
     text-align: center;
     margin-top: 0;
@@ -101,6 +101,9 @@ p[hidden] {
     padding: 0;
     margin: 0;
     border: none;
+}
+strong {
+    color: var(--gold-yellow);
 }
 #prompt {
     margin-top: 30px;
@@ -136,6 +139,25 @@ h2 {
     font-size: clamp(80px, 14vw, 95px);
     transition: 0.2s ease-out;
 }
+h3 {
+    color: var(--accent-green);
+    display: block;
+    text-shadow: 0 3px 0 rgb(43 85 57);
+    margin-top: 0;
+    margin-bottom: 0.25em;
+    font-size: clamp(37px, 11vw, 52px);
+    max-height: 400px;
+    transition: 0.2s ease-out;
+}
+
+ul {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-left: 30px;
+}
+li {
+    margin-bottom: 10px;
+}
 
 .main {
     min-height: 100vh;
@@ -165,6 +187,15 @@ h2 {
 }
 .results {
     display: none;
+}
+
+.menu {
+    margin-left: 455px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.info {
+    margin-left: 0;
 }
 
 form {
@@ -420,7 +451,7 @@ button {
     transition: transform 0.1s linear, background-color 0.2s, padding 0.2s ease-out;
 }
 button:not([disabled]):hover { /* disables this style for buttons with disabled attribute */
-    transition: transform 0.1s linear, background-color 0.2s, padding 0.2s ease-out;
+    transition: transform 0.1s linear, background-color 0.2s, padding 0.2s ease-out, width 0.2s, box-shadow 0.2s;
     background-color: black;
 }
 button:not([disabled]):active {
@@ -754,64 +785,128 @@ small {
 
 #logo {
     position: fixed;
-    top: 0;
-    left: 0;
-    padding: 0;
-    background: none;
-    width: 500px;
+    top: 80px;
+    left: -3px;
+    padding: 5px;
+    border-left: none;
+    border-radius: 3px;
+    width: 27%;
+    /*width: 420px;*/
     z-index: 22;
-    filter: drop-shadow(6px 5px 25px black);
+}
+#logo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(195deg, #0d0d0d, #323241, #0d0d0d);
+    border-radius: 3px;
+    z-index: 1;
+}
+#logo::after {
+    background: linear-gradient(to right, rgb(255 255 255 / 0.81) 20%, transparent);
+    backdrop-filter: blur(3px);
+    position: absolute;
+    top: -7%; bottom: -7%;
+    content: '';
+    width: 120%;
+    z-index: 0;
 }
 #logo img {
-    background-color: var(--main-grey);
-    padding: 15px;
+    padding: 25px;
     width: calc(100% - 30px);
-}
-#logo div {
-    width: 0; height: 0;
-    border-style: solid;
-    background: none;
-    padding: 0;
-    border-width: 0 0 120px 500px;
-    border-color: transparent transparent transparent var(--main-grey);
-    transform: rotate(0deg);
 }
 
 
 .gameTitle {
     width: 500px;
+    background-color: rgb(0 0 0 / 0.70);
     border: solid white 6px;
+    transition: 0.5s;
+}
+.gameTitle:hover {
+    width: 550px;
+    box-shadow: 0 0 26px 12px rgba(255, 255, 255, 0.20);
 }
 .gameTitle a img {
+    display: block;
     width: 100%;
 }
 
-.menu {
-    margin-left: 455px;
+#button_DR:hover {
+    background-color: rgb(105 201 137 / 0.7);
+}
+#button_UT:hover {
+    /*box-shadow: 0 0 26px 12px rgb(185 98 185 / 0.2);*/
+    background-color: rgb(105 201 137 / 0.7);
 }
 
 #menubody {
     background-image: url(/graphics/hexagon_pattern_blurred.png);
     background-repeat: repeat;
     background-size: 130vh;
+    background-attachment: fixed;
     z-index: 0;
 }
 
 #options {
     width: 200px;
-    top: 250px;
     background-color: var(--accent-green-dark);
-    height: calc(100% - 250px);
+    height: 100%;
+    padding-top: 10%;
 }
 #options a {
-    position: relative;
+    /*position: relative;*/
+    /*top: 145px;*/
     color: black;
     font-size: 37px;
     width: 180px;
+    user-select: none;
 }
 #options a:hover {
     background-color: var(--accent-green);
     width: 100%;
+    cursor: pointer;
+}
+
+#gameList {
+    position: relative;
+    gap: 30px;
+    padding: 20px 0;
+    width: 650px;
+    align-items: center;
+    /*justify-content: flex-start;   turn this on once there are enough games to scroll */
+    height: calc(100vh - 40px);
+    background: transparent;
+    border-radius: 0;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+#gameList::-webkit-scrollbar {
+    display: none;
+}
+#gameListBG {
+    position: fixed;
+    content: "";
+    border-radius: 0;
+    height: 100vh;
+    width: 550px;
+    background: linear-gradient(245deg, #0d0d0d, #323241, #0d0d0d);
+    mask-image: linear-gradient(to bottom, rgb(0, 0, 0, 1), transparent 25%, transparent 75%, rgb(0, 0, 0, 1));
+    z-index: -1;
+}
+
+#info * {
+    display: none;
+}
+
+.info div {
+    max-width: 50vw;
+    padding: 15px 20px;
+    align-items: initial;
+}
+
+.info div p {
+    text-align: left;
 }
 
 /* ^^ UNIVERSAL ^^ */
@@ -837,6 +932,9 @@ small {
         box-shadow: none;
     }
     aside a {
+        display: none;
+    }
+    aside i {
         display: none;
     }
     aside #menu {
@@ -910,8 +1008,72 @@ small {
     .tooltip {
         left: calc(50vw - (var(--tooltip-width) / 2 + 12px));
     }
+
+    #options {
+        position: fixed;
+        background-color: transparent;
+        top: 0;
+        width: 100%;
+        height: 20px;
+        flex-direction: row;
+        box-shadow: none;
+    }
+
+    #gameList {
+        padding-top: 0;
+        padding-bottom: 0;
+        width: 100%;
+    }
+    #gameListBG {
+        display: none;
+    }
+    .gameTitle {
+        width: 100%;
+    }
+
+    #logo {
+        top: -3px;
+        width: 50%;
+        left: calc(50% - 25%);
+    }
+    #logo::after {
+        background: linear-gradient(to bottom, rgb(255 255 255 / 0.81) 20%, transparent);
+        top: initial;
+        bottom: initial;
+        left: -10px;
+        right: -10px;
+        height: 175px;
+        width: 110%;
+    }
+    #logo img {
+        padding: 10px;
+    }
+
+    #options #info {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        display: flex;
+        color: transparent;
+        background-color: var(--accent-green-dark);
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+    }
+    #info * {
+        display: block;
+        position: absolute;
+        font-size: 35px;
+        text-align: center;
+        left: 14px;
+        color: black;
+    }
+
+    .info div {
+        max-width: 90%;
+    }
 }
-/* Background caption breakpoint */
+/* Background caption + main menu breakpoint */
 @media screen and (max-width: 1000px) {
     small:not(#progress) {
         display: none;

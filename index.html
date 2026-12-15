@@ -12,28 +12,31 @@
 
 <div id="logo">
     <img src="graphics/OSTj_logo.png" alt="OST Jeopardy Logo (really cool looking)">
-    <div></div>
 </div>
 <aside id="options">
-    <a>HOW TO PLAY</a>
+    <i style="margin-bottom: 35px; color: black; text-align: center">"Not actually like Jeopardy at all"</i>
+    <a href="info.html" id="info">HOW TO PLAY
+        <span>?</span>
+    </a>
     <a>I DON'T HAVE</a>
     <a>ANY OTHER</a>
     <a>MENUS YET</a>
 </aside>
 
 <div class="main menu">
-    <div class="vertList" style="gap: 30px; align-items: center;">
-        <button class="gameTitle">
+    <div class="vertList" id="gameList">
+        <button class="gameTitle" id="button_DR">
             <a href="deltarune.html" title="DELTARUNE">
                 <img src="graphics/logo_deltarune.png" alt="DELTARUNE">
             </a>
         </button>
-        <button class="gameTitle">
-            <a href="deltarune.html" title="DELTARUNE">
-                <img src="graphics/logo_undertale.png" alt="DELTARUNE">
+        <button class="gameTitle" id="button_UT">
+            <a href="undertale.html" title="UNDERTALE">
+                <img src="graphics/logo_undertale.png" alt="UNDERTALE" style="position: relative; top: 2px;">
             </a>
         </button>
     </div>
+    <div id="gameListBG"></div>
 </div>
 
 </body>
