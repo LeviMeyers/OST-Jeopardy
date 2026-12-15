@@ -121,22 +121,22 @@
         </div>
     </form>
     <form id="roundWrapper">
-        <div>
-            <p>Full track list</p>
-            <label class="switch">
-                <input type="checkbox" id="fullTrackToggle" onclick="checkModesCompatible()" checked>
-                <span class="slider"></span>
-            </label>
-        </div>
-        <div id="custRounds" hidden>
+        <div id="custRounds">
             <p>Rounds:</p>
             <div class="numController">
                 <button type="button" class="numController" value="decrease"
-                onclick="numController(this, false, 10, 5, 250)"></button>
-                <span class="numController" id="rounds">20</span>
+                onclick="numController(this, false, 5, 1, 999)"></button>
+                <input type="number" class="numController" id="rounds" value="20">
                 <button type="button" class="numController" value="increase"
-                onclick="numController(this, true, 10, 5, 250)"></button>
+                onclick="numController(this, true, 5, 1, 999)"></button>
             </div>
+        </div>
+        <div>
+            <p>Full track list</p>
+            <label class="switch">
+                <input type="checkbox" id="fullTrackToggle" onclick="checkModesCompatible()">
+                <span class="slider"></span>
+            </label>
         </div>
     </form>
     <button class="next" onclick="runQuiz()" type="submit">START</button>
@@ -159,7 +159,6 @@
         <button class="choice">Loading...</button>
         <button class="choice">Loading...</button>
         <button class="choice">Loading...</button>
-<!--        when switching to text entry, set display: initial manually -->
     </div>
     <label id="gameTextEntry" style="display: none">
         <textarea autocomplete="off" spellcheck="false" placeholder="Type answer here..."></textarea>

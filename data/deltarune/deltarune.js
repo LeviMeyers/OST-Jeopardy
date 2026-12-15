@@ -44,7 +44,7 @@ function collectSettings() {
     const allTracks = document.getElementById("fullTrackToggle");
     const custRounds = document.getElementById("rounds");
 
-    rounds = allTracks.checked ? null : custRounds.textContent;
+    rounds = allTracks.checked ? null : custRounds.value;
     // if full track list enabled, set rounds to null to be set after tracklist is loaded
 }
 
@@ -52,14 +52,16 @@ async function runQuiz() {
     const startButton = document.querySelector(".settings .next");
 
     collectSettings();
+    constructYTEmbed(); // must be called manually HERE OR EARLIER to avoid 50% embed fail rate
     startButton.disabled = true;
+
 
     await transitionStart();
     document.querySelector(".settings").style.display = "none";
     document.querySelector(".game").style.display = "flex";
 
     if (chapters.includes(1)) {
-        await queueTSV("data/deltarune/chapter1.tsv");
+        await queueTSV("data/deltarune/dr_chapter1.tsv");
         if (!unlistedTracks) {
             trackList.splice(-2, 2); // removes last two tracks
         }
@@ -120,25 +122,35 @@ function onLoad() {
             nextButton.click();
         }
     });
+
+    document.getElementById("rounds").addEventListener("blur", function() {
+        if (this.value < 1) {
+            this.value = 1;
+        } if (this.value > 999) {
+            this.value = 999;
+        }
+    })
 }
 document.addEventListener("DOMContentLoaded", onLoad);
 
 let youtubeEmbed;
-function onYouTubeIframeAPIReady() {
-    youtubeEmbed = new YT.Player("player", {
-        height: "10",
-        width: "10",
-        videoId: "P3CNlbAbKbE",
-        playerVars: {
-            controls: 0,
-            disablekb: 1,
-            playsinline: 1,
-            enablejsapi: 1,
-            origin: "https://levimeyers.github.io"
-        },
-        events: {
-            "onStateChange": onYoutubeEmbedStateChange
-        }
+function constructYTEmbed() {
+    window.YT.ready(function() {
+        youtubeEmbed = new YT.Player("player", {
+            height: "10",
+            width: "10",
+            videoId: "P3CNlbAbKbE",
+            playerVars: {
+                controls: 0,
+                disablekb: 1,
+                playsinline: 1,
+                enablejsapi: 1,
+                origin: "https://levimeyers.github.io"
+            },
+            events: {
+                "onStateChange": onYoutubeEmbedStateChange
+            }
+        });
     });
 }
 
@@ -208,14 +220,14 @@ function checkModesCompatible() {
 function numController(button, increment, step, floor, ceiling) {
     if (increment) {
         const numberElement = button.previousElementSibling;
-        const number = Number(numberElement.textContent);
+        const number = Number(numberElement.value);
 
         if ((number + step) <= ceiling) {
             modifyNum(numberElement, (number + step));
         }
     } else {
         const numberElement = button.nextElementSibling;
-        const number = Number(numberElement.textContent);
+        const number = Number(numberElement.value);
 
         if ((number - step) >= floor) {
             modifyNum(numberElement, (number - step));
@@ -227,7 +239,7 @@ function modifyNum(numElement, newValue) {
     numElement.classList.remove("nudgeAnim");
     void numElement.offsetWidth;
 
-    numElement.textContent = String(newValue);
+    numElement.value = newValue;
 
     numElement.classList.add("nudgeAnim");
 }
@@ -394,6 +406,9 @@ async function queueTSV(filePath) {
     const data = await d3.tsv(filePath, (row => { // https://d3js.org/d3-fetch#dsv
         return {
             trackName: row.trackName,
+            altNames: row.altNames.split("/").filter(function(n) {
+                return n !== "";
+            }),
             location: row.location.split("/").filter(function(l) {
                 return l !== "";  // remove empty string array elements
             }),
@@ -404,6 +419,12 @@ async function queueTSV(filePath) {
             youtubeURL: row.youtubeURL,
         }
     }))
+
+    data.forEach((track) => {
+        for (const item of track.altNames) {
+            track.altNames[track.altNames.indexOf(item)] = normalizeString(item);
+        }
+    })
 
     trackList.splice(0, trackList.length); // erase previous trackList
     data.forEach((row) => {
@@ -565,6 +586,8 @@ function resolveTextEntryRound() {
 
             if (mode === "trackName") {
                 if (normalizedAnswer === normalizeString(chosenTrack.trackName)) {
+                    questionCorrect = true;
+                } else if (chosenTrack.altNames.includes(normalizedAnswer)){ // altNames should already be normalized
                     questionCorrect = true;
                 }
             } else if (mode === "motif") {
@@ -947,7 +970,6 @@ function normalizeString(string) {
     }
 
     str = str.replace("_", " ");
-    str = str.replace(" (from Rose of Winter)", "");
 
     str = str.split("").filter(char => {
         return /[a-zA-Z0-9 ]/.test(char);
@@ -979,8 +1001,8 @@ async function transitionEnd() {
 }
 
 async function accumNumber(numElement, target) {
-    const fastIncrement = 38;
-    const slowdownPoint = 350;
+    const fastIncrement = 41;
+    const slowdownPoint = 200;
     const slopeIntersection = 54; // raise to have smoother easing
 
     let currentVal = Number(numElement.textContent);

@@ -17,6 +17,13 @@
     src: url(graphics/8bitOperatorPlus-Regular.ttf);
 }
 
+@view-transition {
+    navigation: auto;
+}
+::view-transition-group(root) {
+    animation-duration: 0.2s;
+}
+
 body {
     margin: 0;
 }
@@ -180,6 +187,7 @@ li {
 
 .settings {
     padding-bottom: 100px;
+    gap: 25px;
     /*display: none;*/
 }
 
@@ -549,6 +557,19 @@ button.next[hidden] {
     margin: 0;
     border: none;
     box-shadow: none;
+}
+
+input[type="number"] {
+    background: none;
+    border: none;
+    font-size: 40px;
+    text-align: center;
+    width: 50px;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 textarea {
