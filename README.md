@@ -1,36 +1,40 @@
-# levimeyers.github.io
-Early-stage OST guessing game website
+# OST Jeopardy
+OST Jeopardy is a web-based quiz game that tests your knowledge of
+different (video game) soundtracks.
 
-Checklist is currently only for Deltarune (first game on the list). More will be added later
-- ~~Navigation sidebar~~
-- Settings page:
-  - ~~Chapter select~~
-  - ~~Unlisted tracks toggle~~
-  - ~~Multiple choice modes: track name, motif, location played~~
-  - ~~Difficulties (multiple choice only): easy, medium, hard~~
-  - ~~Text entry modes: track name, motif~~
-- Repeatable game round page using data from settings + song info
-  - ~~Prompt: track name, motif, location played~~
-  - ~~Multiple choice: 3+ buttons, answer feedback on buttons after clicked~~
-  - ~~Text entry: entry box, answer feedback after clicked~~
-  - ~~Timing function + points scored~~
-  - ~~Next button~~
-  - ~~Progress indicator~~
-  - ~~Results screen~~
-- ~~Song info data collected from wikis -> converted to TSV -> read by JS~~
-- Song playback using Bandcamp widget
-  - ~~Create iframe using generalized Bandcamp embed code, replace trackid~~
-  - ~~Find a way to collect Bandcamp track ids in bulk~~
-- ~~Song playback using YouTube widget if not available on Bandcamp~~
-- ~~ogg playback from stored files~~
-- ~~Switch index.html to game selection page~~
+This is a personal project that I thought would be fun to play, so I
+taught myself HTML, CSS, and Javascript in order to develop it. As such,
+it is **0% vibe-coded**. AI was used sparingly to debug and understand
+tough concepts, but no code was copy-pasted and the frontend is entirely
+handwritten.
 
-Possible tweaks:
-- Slider for round selection
-- Average speed displayed in results
-- Game settings displayed in results
+#### !! I DO NOT MAKE ANY MONEY FROM THIS SITE !!
 
-Extras:
-- Switch js to use modules
-- Cross-platform multiplayer similar to Kahoot (will probably need to switch hosting service for this)
-- Custom track lists/quizzes?
+### Current soundtracks:
+- DELTARUNE
+### Planned soundtracks:
+- UNDERTALE
+- Hollow Knight
+- ULTRAKILL
+- Deepwoken
+
+At least for now, OST Jeopardy is a static site that loads song data and embed
+links from TSV files stored in this repository. An audio sample from a random song is
+provided using either Bandcamp or YouTube embed API and players are quizzed on an
+aspect of the song like name, location played, or musical leitmotif. Javascript
+arrays and async functions are used heavily for organization and timing.
+
+Currently working on:
+- Completing DELTARUNE implementation
+- JS module integration (internal restructuring)
+- Implementing UNDERTALE
+
+<br>
+
+Most song info is sourced directly from these websites
+with minor tweaks:
+- [Deltarune Wiki ](https://deltarune.wiki/)
+
+Many thanks to the dedicated wiki editors who make quality documentation
+available for public use. Without them, this project would be extremely
+tedious, if not infeasible.
