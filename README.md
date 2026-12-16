@@ -17,6 +17,9 @@ handwritten.
 - Hollow Knight
 - ULTRAKILL
 - Deepwoken
+### Known bugs:
+- YouTube embed fails to construct properly after returning from results screen; refresh required
+- Multiple choice will very rarely populate with two of the same answer. High priority to fix
 
 At least for now, OST Jeopardy is a static site that loads song data and embed
 links from TSV files stored in this repository. An audio sample from a random song is
