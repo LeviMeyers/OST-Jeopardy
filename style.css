@@ -931,10 +931,14 @@ small {
     text-align: left;
 }
 
-/* ^^ UNIVERSAL ^^ */
-
 .deltarune {
     background-image: url(/graphics/bg_deltarune.png);
+}
+.keygen {
+    color: transparent;
+    background: repeating-linear-gradient(128deg, #f98d8d 0%, #e3a0f5 17%, #9291fb 33%,
+    #90e4f9 50%, #a7f58a 67%, #faf791 83%, #f2c68a 100%);
+    background-clip: text;
 }
 
 /* General mobile responsivity */

@@ -61,9 +61,14 @@ async function runQuiz() {
     document.querySelector(".game").style.display = "flex";
 
     if (chapters.includes(1)) {
-        await queueTSV("data/deltarune/dr_chapter1.tsv");
+        await queueTSV("data/deltarune/dr_chapter1.tsv", false);
         if (!unlistedTracks) {
             trackList.splice(-2, 2); // removes last two tracks
+        }
+    } if (chapters.includes(2)) {
+        await queueTSV("data/deltarune/dr_chapter2.tsv", true);
+        if (!unlistedTracks) {
+            trackList.splice(-4, 4);
         }
     }
 
@@ -267,7 +272,7 @@ function playerIconToggle(customPlayer) {
 let prevEmbed;
 
 // source: string = "youtube", "bandcamp", "local". any other string will just delete previous embed
-// id: string/number = youtube video ID, bandcamp track ID, or ogg name (file extension included)
+// id: string/number = youtube video ID, bandcamp track ID, or ogg name
 // game: string = only applicable if calling as ogg. should match a directory under music/
 function setEmbedPlayer(source, id, game) {
     const playerDiv = document.querySelector(".infoDiv div");
@@ -402,7 +407,8 @@ function prepareQuiz(mode, textEntry, difficulty, customRounds) {
 
 
 // filePath: string = must be a tsv file
-async function queueTSV(filePath) {
+// appendPrev: bool = false overwrites previous tracklist
+async function queueTSV(filePath, appendPrev) {
     const data = await d3.tsv(filePath, (row => { // https://d3js.org/d3-fetch#dsv
         return {
             trackName: row.trackName,
@@ -426,7 +432,8 @@ async function queueTSV(filePath) {
         }
     })
 
-    trackList.splice(0, trackList.length); // erase previous trackList
+    if (!appendPrev) { trackList.splice(0, trackList.length); } // erase previous trackList
+
     data.forEach((row) => {
         trackList.push(row);
     })
@@ -445,6 +452,7 @@ async function quizRound(game) {
         populateMultipleChoice();
     }
     trackList.splice(chosenTrackIndex, 1);
+    keygen(true);
 
     if (chosenTrack.bandcampID !== 0) {
         setEmbedPlayer("bandcamp", chosenTrack.bandcampID);
@@ -506,17 +514,24 @@ function populateMultipleChoice() {
     }
     buttons.splice(buttons.indexOf(correctButton), 1);
 
+    console.log(trackListPull);
     let wrongChoices = generateWrongChoices(trackListPull, chosenTrackIndexPull);
+    console.log("wrongChoices:");
+    console.log(wrongChoices);
 
     while (buttons.length > 0) {
         // choose a random wrong track and delete it from the list
         const randWrong = wrongChoices.splice(Math.floor(Math.random() * wrongChoices.length), 1)[0];
+        console.log("randWrong:");
+        console.log(randWrong);
         if (mode !== "trackName") {
             trackListPull.splice(trackListPull.indexOf(randWrong), 1);
             // incorrect choice must also be deleted from trackListPull since attribute modes use it for
             // advanced searching
 
             targetedTrack = randWrong;
+            console.log("targetedTrack:");
+            console.log(targetedTrack);
             rmTargetTrackAttributesFromElse(trackListPull);
             trackListPull = removeZeroAttributeTracks(trackListPull, mode);
 
@@ -536,7 +551,20 @@ function populateMultipleChoice() {
         }
     }
 }
+// add: bool = whether to add or remove keygen class
+function keygen(add) {
+    const buttons = Array.from(document.querySelectorAll("#answers button.choice"));
+    const promptElement = document.getElementById("prompt");
 
+    if (promptElement.textContent === "Where is this track used?") {
+        for (const button of buttons) {
+            if (button.textContent === "KEYGEN") {
+                button.innerHTML = (add) ? "<span class='keygen'>KEYGEN</span>" : "KEYGEN";
+                return;
+            }
+        }
+    }
+}
 
 // if embed player click event detection ever implemented, remember to remove focus from the element (blur()?)
 
@@ -550,6 +578,7 @@ function resolveMultChoiceRound() {
                 but.disabled = true;
             })
 
+            keygen(false);
             if (this !== correctButton) {
                 this.style.color = "var(--soft-red)";
             } else {
@@ -827,6 +856,8 @@ function rmTargetTrackAttributesFromElse(trackArray) {
             for (let motif of targetedTrack.motif) {
                 targetedAttribute = motif;
                 trackArray.forEach(removeTargetedAttribute);
+                console.log("trackListPull attribute removal cycle:");
+                console.log(trackArray);
             }
             break;
         default:
