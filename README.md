@@ -29,7 +29,6 @@ arrays and async functions are used heavily for organization and timing.
 
 Currently working on:
 - Completing DELTARUNE implementation
-- JS module integration (internal restructuring)
 - Implementing UNDERTALE
 
 <br>
