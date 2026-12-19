@@ -10,7 +10,8 @@ let rounds = 20;
 const chapterToUnlistedNum = new Map([
     [1, 3],
     [2, 5],
-    [3, 5]
+    [3, 5],
+    [4, 14]
 ])
 
 function collectSettings() {
