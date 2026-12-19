@@ -7,6 +7,12 @@ let isTextEntry = false;
 let difficulty = 1; // 0 = easy; 1 = medium; 2 = hard
 let rounds = 20;
 
+const chapterToUnlistedNum = new Map([
+    [1, 3],
+    [2, 5],
+    [3, 5]
+])
+
 function collectSettings() {
     chapters = [];
     const chapSelectInputs = document.getElementById("sectionList")
@@ -55,22 +61,12 @@ async function runQuiz() {
     constructYTEmbed(); // must be called manually HERE OR EARLIER to avoid 50% embed fail rate
     startButton.disabled = true;
 
-
     await transitionStart();
     document.querySelector(".settings").style.display = "none";
     document.querySelector(".game").style.display = "flex";
 
-    if (chapters.includes(1)) {
-        await queueTSV("data/deltarune/dr_chapter1.tsv", false);
-        if (!unlistedTracks) {
-            trackList.splice(-2, 2); // removes last two tracks
-        }
-    } if (chapters.includes(2)) {
-        await queueTSV("data/deltarune/dr_chapter2.tsv", true);
-        if (!unlistedTracks) {
-            trackList.splice(-4, 4);
-        }
-    }
+    trackList = [];
+    await queueChapters();
 
     prepareQuiz(mode, isTextEntry, difficulty, rounds);
     let gameRunning = true;
@@ -87,6 +83,16 @@ async function runQuiz() {
 
     await resetGame();
     startButton.disabled = false;
+}
+
+async function queueChapters() {
+    for (let num of chapters) {
+        await queueTSV("data/deltarune/dr_chapter" + num + ".tsv");
+
+        if (!unlistedTracks) {
+            trackList.splice(-(chapterToUnlistedNum.get(num)), chapterToUnlistedNum.get(num));
+        }
+    }
 }
 
 // add: bool = whether to add or remove keygen class

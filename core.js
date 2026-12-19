@@ -307,7 +307,7 @@ function normalizeString(string) {
         str = str.substring(0, string.length - 4);
     }
 
-    str = str.replace("_", " ");
+    str = str.replaceAll("_", " ");
 
     str = str.split("").filter(char => {
         return /[a-zA-Z0-9 ]/.test(char);

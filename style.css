@@ -51,6 +51,9 @@ aside {
     box-shadow: none;
     padding: 20px 0;
 }
+a[disabled] {
+    cursor: default;
+}
 aside a {
     width: 60px;
     display: flex;
@@ -845,21 +848,31 @@ small {
     border: solid white 6px;
     transition: 0.5s;
 }
-.gameTitle:hover {
+.gameTitle:not([disabled]):hover {
     width: 550px;
     box-shadow: 0 0 26px 12px rgba(255, 255, 255, 0.20);
+    background-color: rgb(105 201 137 / 0.7);
 }
 .gameTitle a img {
     display: block;
     width: 100%;
 }
-
-#button_DR:hover {
-    background-color: rgb(105 201 137 / 0.7);
+button.gameTitle[disabled] {
+    border: solid white 6px;
+    filter: grayscale(0%);
 }
-#button_UT:hover {
-    /*box-shadow: 0 0 26px 12px rgb(185 98 185 / 0.2);*/
-    background-color: rgb(105 201 137 / 0.7);
+button.gameTitle[disabled] a img {
+    filter: grayscale(100%);
+    opacity: 25%;
+}
+button.gameTitle[disabled]:after {
+    content: "COMING SOON";
+    z-index: 15;
+    color: white;
+    font-size: 60px;
+    position: absolute;
+    left: 20%;
+    bottom: 15%;
 }
 
 #menubody {

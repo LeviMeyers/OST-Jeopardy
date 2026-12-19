@@ -58,10 +58,8 @@ function prepareQuiz(mode, textEntry, difficulty, customRounds) {
     }
 }
 
-
 // filePath: string = must be a tsv file
-// appendPrev: bool = false overwrites previous tracklist
-async function queueTSV(filePath, appendPrev) {
+async function queueTSV(filePath) {
     const data = await d3.tsv(filePath, (row => { // https://d3js.org/d3-fetch#dsv
         return {
             trackName: row.trackName,
@@ -85,12 +83,9 @@ async function queueTSV(filePath, appendPrev) {
         }
     })
 
-    if (!appendPrev) { trackList.splice(0, trackList.length); } // erase previous trackList
-
     data.forEach((row) => {
         trackList.push(row);
     })
-    console.log("successfully queued tracks");
 }
 
 // game: string
@@ -140,10 +135,14 @@ function populateMultipleChoice() {
     let trackListPull = structuredClone(trackList); // deep copy tracklist to avoid permanent mutation
     let chosenTrackIndexPull = chosenTrackIndex;
 
-    // if track list is small enough to cause trivial track comparisons, switch references to an untouched copy
-    if (trackList.length < Math.floor(trackListCopy.length * 0.20)) {
+    // if track list is small enough to cause trivial track comparisons, switch references to an untouched copy.
+    // use an earlier benchmark for motif mode because rmTargetTrackAttributesFromElse can erase many
+    // songs at once under certain conditions & leave trackListPull virtually empty
+    if (trackList.length < Math.floor(trackListCopy.length * 0.20)
+        || (mode === "motif" && trackList.length <= 15)) {
         trackListPull = structuredClone(trackListCopy);
         chosenTrackIndexPull = trackListPull.indexOf(chosenTrack);
+        console.log("trackListPull switched to copy at benchmark:", trackList.length);
     }
 
     if (mode !== "trackName") {
@@ -167,24 +166,19 @@ function populateMultipleChoice() {
     }
     buttons.splice(buttons.indexOf(correctButton), 1);
 
+    console.log("trackListPull:");
     console.log(trackListPull);
     let wrongChoices = generateWrongChoices(trackListPull, chosenTrackIndexPull);
-    console.log("wrongChoices:");
-    console.log(wrongChoices);
 
     while (buttons.length > 0) {
         // choose a random wrong track and delete it from the list
         const randWrong = wrongChoices.splice(Math.floor(Math.random() * wrongChoices.length), 1)[0];
-        console.log("randWrong:");
-        console.log(randWrong);
         if (mode !== "trackName") {
             trackListPull.splice(trackListPull.indexOf(randWrong), 1);
             // incorrect choice must also be deleted from trackListPull since attribute modes use it for
             // advanced searching
 
             targetedTrack = randWrong;
-            console.log("targetedTrack:");
-            console.log(targetedTrack);
             rmTargetTrackAttributesFromElse(trackListPull);
             trackListPull = removeZeroAttributeTracks(trackListPull, mode);
 
@@ -444,7 +438,7 @@ function displayRank(impossibleRank) {
 
     if (perfectPercentage > 98) {
         rankTitle = impossibleRank ?? "IMPOSSIBLE";
-    } else if (perfectPercentage >= 93 && accuracy >= 100) {
+    } else if (perfectPercentage >= 80 && accuracy >= 100 && totalRounds >= 30) {
         rankTitle = "P";
     } else if (perfectPercentage >= 93) {
         rankTitle = "S";
@@ -452,9 +446,9 @@ function displayRank(impossibleRank) {
         rankTitle = "A";
     } else if (perfectPercentage >= 75) {
         rankTitle = "B";
-    } else if (perfectPercentage >= 65) {
+    } else if (accuracy >= 60) {
         rankTitle = "C";
-    } else if (perfectPercentage > 40) {
+    } else if (accuracy > 40) {
         rankTitle = "Z";
     } else {
         rankTitle = "LARPER";
@@ -472,7 +466,7 @@ function generateWrongChoices(trackArray, correctIndex) {
 
         while (wrongArray.length < 2) {
             const randSong = trackArray[Math.floor(Math.random() * trackArray.length)];
-            if (!wrongArray.includes(randSong) && chosenTrack !== randSong) {
+            if (!wrongArray.includes(randSong) && chosenTrack.trackName !== randSong.trackName) {
                 wrongArray.push(randSong);
             }
         }
@@ -495,8 +489,6 @@ function rmTargetTrackAttributesFromElse(trackArray) {
             for (let motif of targetedTrack.motif) {
                 targetedAttribute = motif;
                 trackArray.forEach(removeTargetedAttribute);
-                console.log("trackListPull attribute removal cycle:");
-                console.log(trackArray);
             }
             break;
         default:

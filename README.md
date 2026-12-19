@@ -20,6 +20,7 @@ handwritten.
 ### Known bugs:
 - YouTube embed fails to construct properly after returning from results screen; refresh required
 - Multiple choice will very rarely populate with two of the same answer. High priority to fix
+- PATCHED BUT ON WATCHLIST: Motif + multiple choice will very rarely break entirely towards the end of the game. This is an extremely niche edge case dependent on specific RNG
 
 At least for now, OST Jeopardy is a static site that loads song data and embed
 links from TSV files stored in this repository. An audio sample from a random song is
