@@ -473,7 +473,7 @@ function generateWrongChoices(trackArray, correctIndex) {
 
         return wrongArray;
     } else { // choose random tracks in a 2-track radius around the correct one
-        return findAdjacents(trackArray, correctIndex, 2);
+        return findAdjacents(trackArray, correctIndex, 3);
     }
 }
 
@@ -539,7 +539,7 @@ function displayTextFeedback() {
     for (let i = 0; i < chosenTrack.motif.length; i++) {
         const ans = document.createElement("span");
         ans.textContent = chosenTrack.motif[i];
-        ans.style.color = "var(--accent-green-dark)";
+        ans.style.color = "var(--accent-green)";
         promptElement.appendChild(ans);
 
         if (i < chosenTrack.motif.length - 1) {

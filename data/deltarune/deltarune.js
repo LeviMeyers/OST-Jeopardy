@@ -11,7 +11,8 @@ const chapterToUnlistedNum = new Map([
     [1, 3],
     [2, 5],
     [3, 5],
-    [4, 14]
+    [4, 14],
+    [5, 7]
 ])
 
 function collectSettings() {

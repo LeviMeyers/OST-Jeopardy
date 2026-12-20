@@ -19,8 +19,6 @@ handwritten.
 - Deepwoken
 ### Known bugs:
 - YouTube embed fails to construct properly after returning from results screen; refresh required
-- Multiple choice will very rarely populate with two of the same answer. High priority to fix
-- PATCHED BUT ON WATCHLIST: Motif + multiple choice will very rarely break entirely towards the end of the game. This is an extremely niche edge case dependent on specific RNG
 
 At least for now, OST Jeopardy is a static site that loads song data and embed
 links from TSV files stored in this repository. An audio sample from a random song is
@@ -29,7 +27,6 @@ aspect of the song like name, location played, or musical leitmotif. Javascript
 arrays and async functions are used heavily for organization and timing.
 
 Currently working on:
-- Completing DELTARUNE implementation
 - Implementing UNDERTALE
 
 <br>
