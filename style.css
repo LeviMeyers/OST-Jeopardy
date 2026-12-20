@@ -877,6 +877,7 @@ button.gameTitle[disabled]:after {
 
 #menubody {
     background-image: url(graphics/hexagon_pattern_blurred.png);
+    background-color: var(--main-grey-dark);
     background-repeat: repeat;
     background-size: 130vh;
     background-attachment: fixed;
@@ -1110,6 +1111,11 @@ button.gameTitle[disabled]:after {
 
     .info div {
         max-width: 90%;
+    }
+
+    button.gameTitle[disabled]:after {
+        left: 12%;
+        bottom: 5%;
     }
 }
 /* Background caption + main menu breakpoint */
