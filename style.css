@@ -876,7 +876,7 @@ button.gameTitle[disabled]:after {
 }
 
 #menubody {
-    background-image: url(/graphics/hexagon_pattern_blurred.png);
+    background-image: url(graphics/hexagon_pattern_blurred.png);
     background-repeat: repeat;
     background-size: 130vh;
     background-attachment: fixed;
@@ -945,7 +945,7 @@ button.gameTitle[disabled]:after {
 }
 
 .deltarune {
-    background-image: url(/graphics/bg_deltarune.png);
+    background-image: url(graphics/bg_deltarune.png);
 }
 .keygen {
     color: transparent;
