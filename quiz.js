@@ -115,7 +115,6 @@ async function quizRound(game) {
     }
     initTime = Date.now();
 
-    console.log(chosenTrack);
     if (isTextEntry) {
         await resolveTextEntryRound();
     } else {
