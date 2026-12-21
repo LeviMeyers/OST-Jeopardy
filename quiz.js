@@ -430,33 +430,57 @@ function displayRank(impossibleRank) {
     const rankElement = document.getElementById("rank");
     let rankTitle;
 
-    const maxPointsPossible = isTextEntry ? 350 * totalRounds :
-        (difficultyToPoints.get(difficulty) + 100) * totalRounds;
-    const perfectPercentage = 100 * (points / maxPointsPossible);
-    console.log(perfectPercentage);
-
-    if (perfectPercentage > 98) {
-        rankTitle = impossibleRank ?? "IMPOSSIBLE";
-    } else if (perfectPercentage >= 80 && accuracy >= 100 && totalRounds >= 30) {
-        rankTitle = "P";
-    } else if (perfectPercentage >= 93) {
-        rankTitle = "S";
-    } else if (perfectPercentage >= 85 || (accuracy >= 90 && totalRounds >= 20)) {
-        rankTitle = "A";
-    } else if (perfectPercentage >= 75) {
-        rankTitle = "B";
-    } else if (accuracy >= 60) {
-        rankTitle = "C";
-    } else if (accuracy > 40) {
-        rankTitle = "Z";
-    } else {
-        rankTitle = "LARPER";
-    }
+    rankTitle = calculateRank(impossibleRank);
 
     rankElement.previousElementSibling.textContent = rankTitle;
     rankElement.textContent = rankTitle;
     rankElement.classList.add(rankTitle.replace(" ", "") + "-rank");
     rankElement.hidden = false;
+}
+
+function calculateRank(impossibleRank) {
+    const maxPointsPossible = isTextEntry ? 350 * totalRounds :
+        (difficultyToPoints.get(difficulty) + 100) * totalRounds;
+    const perfectPercentage = 100 * (points / maxPointsPossible);
+    console.log(perfectPercentage);
+
+    if (isTextEntry) {
+        if (perfectPercentage >= 95 && totalRounds >= 30) {
+            return impossibleRank ?? "IMPOSSIBLE";
+        } else if (perfectPercentage >= 70 && accuracy >= 100 && totalRounds >= 30) {
+            return "P";
+        } else if (perfectPercentage >= 80 && totalRounds >= 30) {
+            return "S";
+        } else if (perfectPercentage >= 75 || accuracy >= 75) {
+            return "A";
+        } else if (perfectPercentage >= 60 || accuracy >= 50) {
+            return "B";
+        } else if (accuracy >= 35) {
+            return "C";
+        } else if (accuracy > 10) {
+            return "Z";
+        } else {
+            return "LARPER";
+        }
+    } else {
+        if (perfectPercentage > 98 && totalRounds >= 30) {
+            return impossibleRank ?? "IMPOSSIBLE";
+        } else if (perfectPercentage >= 80 && accuracy >= 100 && totalRounds >= 30) {
+            return "P";
+        } else if (perfectPercentage >= 93 && totalRounds >= 20) {
+            return "S";
+        } else if (perfectPercentage >= 85 || accuracy >= 90) {
+            return "A";
+        } else if (perfectPercentage >= 70) {
+            return "B";
+        } else if (accuracy >= 60) {
+            return "C";
+        } else if (accuracy > 40) {
+            return "Z";
+        } else {
+            return "LARPER";
+        }
+    }
 }
 
 function generateWrongChoices(trackArray, correctIndex) {

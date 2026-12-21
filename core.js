@@ -43,8 +43,6 @@ function onLoad() {
             this.value = 999;
         }
     })
-
-    console.log("DONT LOOK AT THIS!! ITS FOR TESTING!!!!")
 }
 document.addEventListener("DOMContentLoaded", onLoad);
 
