@@ -584,6 +584,7 @@ textarea {
     border: solid white 3px;
     height: 1em;
     width: 400px;
+    resize: none;
 }
 textarea[disabled] {
     opacity: 1;

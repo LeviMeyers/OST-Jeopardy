@@ -10,6 +10,40 @@
     <link rel="icon" type="image/x-icon" href="graphics/OSTj_icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/35abe1cf36.js" crossorigin="anonymous"></script>
+
+    <meta property="og:site_name" content="OST Jeopardy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OST Jeopardy">
+    <meta property="og:description" content="Online music quiz game featuring your favorite (probably indie) soundtracks!">
+    <meta property="og:url" content="https://ostjeopardy.com/">
+    <meta property="og:image" content="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_png/cloudinary-tools-uploads/gdse35hjc8hfz87cw46r">
+    <meta property="twitter:site_name" content="OST Jeopardy">
+    <meta property="twittertype" content="website">
+    <meta property="twitter:title" content="OST Jeopardy">
+    <meta property="twitter:description" content="Online music quiz game featuring your favorite (probably indie) soundtracks!">
+    <meta property="twitter:url" content="https://ostjeopardy.com/">
+    <meta property="twitter:image" content="https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_png/cloudinary-tools-uploads/gdse35hjc8hfz87cw46r">
+
+    <script>
+        let boilSwitch = true;
+
+        function boilLogo() {
+            const logoElement = document.getElementById("logo").firstElementChild;
+
+            if (boilSwitch) {
+                logoElement.src = "graphics/OSTj_logo_boil.png";
+                boilSwitch = false;
+            } else {
+                logoElement.src = "graphics/OSTj_logo.png";
+                boilSwitch = true;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            setInterval(boilLogo, 500);
+        })
+        // this might cause a crazy memory leak LOL
+    </script>
 </head>
 
 <body id="menubody">
