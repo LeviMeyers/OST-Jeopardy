@@ -1,3 +1,10 @@
+let sections = [];
+let unlistedTracks = false;
+let mode = "trackName"; // trackName; location; motif (partially soundtrack-dependent)
+let isTextEntry = false;
+let difficulty = 1; // 0 = easy; 1 = medium; 2 = hard
+let rounds = 30;
+
 let localPlayer;
 
 // runs on page load (mostly eventListener assignments)
@@ -65,6 +72,129 @@ function constructYTEmbed() {
             }
         });
     });
+}
+
+function collectSettings(useSections, useUnlisted) {
+    if (useSections) {
+        sections = [];
+        const sectionSelectInputs = document.getElementById("sectionList")
+            .getElementsByTagName("input");
+        for (const input of sectionSelectInputs) {
+            if (input.checked) {
+                sections.push(Number(input.parentElement.textContent));
+            }
+        }
+    }
+
+    if (useUnlisted) {
+        const ulTracks = document.getElementById("ulTracksToggle");
+        unlistedTracks = ulTracks.checked;
+    }
+
+    try { utAnniversaryTracks(); } catch (error) {}
+
+    const textEntry = document.querySelector("input[value=textEntry]");
+    isTextEntry = textEntry.checked;
+
+    const modeInput = document.querySelector("input[name=quizMode]:checked");
+    mode = modeInput.value;
+
+    if (mode !== "motif") {
+        const diff = document.querySelector("input[name=difficulty]:checked");
+        switch(diff.value) {
+            case "easy":
+                difficulty = 0;
+                break;
+            case "medium":
+                difficulty = 1;
+                break;
+            case "hard":
+                difficulty = 2;
+                break;
+        }
+    }
+
+    const allTracks = document.getElementById("fullTrackToggle");
+    const custRounds = document.getElementById("rounds");
+
+    rounds = allTracks.checked ? null : custRounds.value;
+    // if full track list enabled, set rounds to null to be set after tracklist is loaded
+}
+
+// soundtrack: string = current soundtrack (should match a directory under /data)
+// useSections: bool = whether the current soundtrack has sections
+// useUnlisted: bool = whether the current soundtrack has unlisted tracks
+// impossibleRank: string = custom title for impossible rank
+async function runQuiz(soundtrack, useSections, useUnlisted, impossibleRank) {
+    const startButton = document.querySelector(".settings .next");
+
+    collectSettings(useSections, useUnlisted);
+    constructYTEmbed(); // must be called manually HERE OR EARLIER to avoid 50% embed fail rate
+    startButton.disabled = true;
+
+    await transitionStart();
+    document.querySelector(".settings").style.display = "none";
+    document.querySelector(".game").style.display = "flex";
+
+    trackList = [];
+    if (useSections) {
+        await queueSections(soundtrack);
+    } else {
+        await queueTSV("/data/" + soundtrack + "/" + soundtrack + ".tsv");
+
+        if (useUnlisted && !unlistedTracks) {
+            switch (soundtrack) {
+                case "undertale":
+                    trackList.splice(-13, 13);
+                    if (sections.length <= 0) { // if bonus content not included (sections workaround)
+                        trackList.splice(-12, 12);
+                    }
+                    break;
+            }
+        } else {
+            switch (soundtrack) {
+                case "undertale":
+                    if (sections.length <= 0) { // if bonus content not included (sections workaround)
+                        trackList.splice(-25, 12);
+                    }
+                    break;
+            }
+        }
+    }
+
+    prepareQuiz(mode, isTextEntry, difficulty, rounds);
+    let gameRunning = true;
+    while (gameRunning) {
+        gameRunning = await quizRound(soundtrack); // transitionStart() called by final round
+    }
+
+    document.querySelector(".game").style.display = "none";
+    document.querySelector(".results").style.display = "flex";
+    await transitionEnd();
+
+    await displayResults();
+    displayRank(impossibleRank);
+
+    await resetGame();
+    startButton.disabled = false;
+}
+
+async function queueSections(soundtrack) {
+    for (let num of sections) {
+        switch (soundtrack) {
+            case "deltarune":
+                await queueTSV("/data/deltarune/dr_chapter" + num + ".tsv");
+                break;
+        }
+
+        if (!unlistedTracks) {
+            switch (soundtrack) {
+                case "deltarune":
+                    trackList.splice(-(chapterToUnlistedNum.get(num)), chapterToUnlistedNum.get(num));
+                    break;
+            }
+        }
+    }
 }
 
 function onYoutubeEmbedStateChange(event) {
@@ -181,8 +311,8 @@ let prevEmbed;
 
 // source: string = "youtube", "bandcamp", "local". any other string will just delete previous embed
 // id: string/number = youtube video ID, bandcamp track ID, or ogg name
-// game: string = only applicable if calling as ogg. should match a directory under music/
-function setEmbedPlayer(source, id, game) {
+// soundtrack: string = only applicable if calling as ogg. should match a directory under music/
+function setEmbedPlayer(source, id, soundtrack) {
     const playerDiv = document.querySelector(".infoDiv div");
 
     prevEmbed = document.querySelector(".infoDiv div *");  // stop + remove previous embed
@@ -227,14 +357,15 @@ function setEmbedPlayer(source, id, game) {
 
         case "local":
             if (id.includes(".ogg") || id.includes(".mp3") || id.includes(".wav")) {
-                localPlayer.src = "music/" + game + "/" + id;
+                localPlayer.src = "/music/" + soundtrack + "/" + id;
             } else {
-                localPlayer.src = "music/" + game + "/" + id + ".ogg";
+                localPlayer.src = "/music/" + soundtrack + "/" + id + ".ogg";
             }
 
             playControl.addEventListener("click", () => {
                 if (localPlayer.paused) {
                     localPlayer.play();
+                    try { (mysteryman(true)); } catch (error) {}
                 } else {
                     localPlayer.pause();
                 }

@@ -10,11 +10,11 @@
 }
 @font-face {
     font-family: "8bitoperator JVE";
-    src: url(graphics/8bitoperator_jve.ttf);
+    src: url(/graphics/8bitoperator_jve.ttf);
 }
 @font-face {
     font-family: "8bitoperator Plus";
-    src: url(graphics/8bitOperatorPlus-Regular.ttf);
+    src: url(/graphics/8bitOperatorPlus-Regular.ttf);
 }
 
 @view-transition {
@@ -947,13 +947,18 @@ button.gameTitle[disabled]:after {
 }
 
 .deltarune {
-    background-image: url(graphics/bg_deltarune.png);
+    background-image: url(/graphics/bg_deltarune.png);
 }
 .keygen {
     color: transparent;
     background: repeating-linear-gradient(128deg, #f98d8d 0%, #e3a0f5 17%, #9291fb 33%,
     #90e4f9 50%, #a7f58a 67%, #faf791 83%, #f2c68a 100%);
     background-clip: text;
+}
+
+.undertale {
+    background-image: url(/graphics/bg_undertale.png);
+    background-position-y: 60%;
 }
 
 /* General mobile responsivity */
@@ -997,6 +1002,7 @@ button.gameTitle[disabled]:after {
     .main {
         margin-left: 0;
         padding-top: 60px;
+        background-image: none;
     }
     .menu {
         margin: 0;
@@ -1035,10 +1041,6 @@ button.gameTitle[disabled]:after {
     }
     #roundWrapper div {
         min-width: 170px;
-    }
-
-    .deltarune {
-        background-image: none;
     }
 
     #transition {

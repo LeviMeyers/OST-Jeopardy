@@ -86,6 +86,8 @@ async function queueTSV(filePath) {
     data.forEach((row) => {
         trackList.push(row);
     })
+
+    console.log("successfully queued from file path: " + filePath);
 }
 
 // game: string
@@ -100,7 +102,10 @@ async function quizRound(game) {
         populateMultipleChoice();
     }
     trackList.splice(chosenTrackIndex, 1);
-    keygen(true);
+
+    // game optional functions section
+    try { keygen(true); } catch (error) {}
+    try { mysteryman(false); } catch (error) {}
 
     if (chosenTrack.bandcampID !== 0) {
         setEmbedPlayer("bandcamp", chosenTrack.bandcampID);
@@ -210,7 +215,7 @@ function resolveMultChoiceRound() {
                 but.disabled = true;
             })
 
-            keygen(false);
+            try { keygen(false); } catch (error) {}
             if (this !== correctButton) {
                 this.style.color = "var(--soft-red)";
             } else {
@@ -467,7 +472,7 @@ function calculateRank(impossibleRank) {
             return impossibleRank ?? "IMPOSSIBLE";
         } else if (perfectPercentage >= 80 && accuracy >= 100 && totalRounds >= 30) {
             return "P";
-        } else if (perfectPercentage >= 93 && totalRounds >= 20) {
+        } else if (perfectPercentage >= 90 && totalRounds >= 20) {
             return "S";
         } else if (perfectPercentage >= 85 || accuracy >= 90) {
             return "A";

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OST Jeopardy</title>
+    <link rel="icon" type="image/x-icon" href="../../graphics/OSTj_icon.png">
+    <link rel="stylesheet" href="../../style.css">
+    <script src="/core.js"></script>
+    <script src="/quiz.js"></script>
+    <script src="deltarune.js"></script>
+    <script src="https://kit.fontawesome.com/35abe1cf36.js" crossorigin="anonymous"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body style="background-color: #232460; z-index: 0;">
+
+<aside>
+    <a href="../../index.html" id="menu">MENU
+        <i class="fa-solid fa-bars"></i>
+    </a>
+    <a href="deltarune.html" title="DELTARUNE" id=selectedGame>
+        <img src="/graphics/icon_deltarune.png" alt="DELTARUNE">
+    </a>
+    <a href="../../data/undertale/undertale.html" title="UNDERTALE">
+        <img src="/graphics/icon_undertale.png" alt="UNDERTALE">
+    </a>
+<!--    <a href="hollowknight.html" title="Hollow Knight">-->
+<!--        <img src="graphics/icon_hollowknight.png" alt="Hollow Knight">-->
+<!--    </a>-->
+<!--    <a href="ultrakill.html" title="ULTRAKILL">-->
+<!--        <img src="graphics/icon_ultrakill.png" alt="ULTRAKILL">-->
+<!--    </a>-->
+<!--    <a href="deepwoken.html" title="Deepwoken">-->
+<!--        <img src="graphics/icon_deepwoken.png" alt="Deepwoken">-->
+<!--    </a>-->
+</aside>
+
+<div class="main settings deltarune">
+    <form>
+        <div>
+            <p>Include chapters:</p>
+            <div class="vertList" id="sectionList">
+                <label class="checkContainer">1
+                    <input type="checkbox" checked="checked" onclick="maintainChecklist('sectionList', this)">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkContainer">2
+                    <input type="checkbox" checked="checked" onclick="maintainChecklist('sectionList', this)">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkContainer">3
+                    <input type="checkbox" checked="checked" onclick="maintainChecklist('sectionList', this)">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkContainer">4
+                    <input type="checkbox" checked="checked" onclick="maintainChecklist('sectionList', this)">
+                    <span class="checkmark"></span>
+                </label>
+                <label class="checkContainer">5
+                    <input type="checkbox" checked="checked" onclick="maintainChecklist('sectionList', this)">
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+        <div>
+            <p>Include unlisted tracks</p>
+            <label class="switch">
+                <input type="checkbox" id="ulTracksToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </form>
+    <form>
+        <div>
+            <p>Answer mode:</p>
+            <div class="vertList" id="entryMode">
+                <label class="checkContainer">Multiple choice
+                    <input type="radio" name="answerMode" value="multChoice" checked="checked">
+                    <span class="checkmark radiomark"></span>
+                </label>
+                <label class="checkContainer">Text entry
+                    <input type="radio" name="answerMode" value="textEntry">
+                    <span class="checkmark radiomark"></span>
+                </label>
+            </div>
+        </div>
+        <div>
+            <p>Question mode:</p>
+            <div class="vertList" id="quizMode">
+                <label class="checkContainer">Track name
+                    <input type="radio" name="quizMode" value="trackName" checked="checked">
+                    <span class="checkmark radiomark"></span>
+                </label>
+                <label class="checkContainer">
+                    <span class="tooltipRoot" style="color: var(--soft-red)">!
+                        <span class="tooltip">
+                            <span style="color: var(--soft-red)">SPOILER WARNING<br></span>
+                            Reused tracks may show their locations in unselected chapters
+                        </span>
+                    </span>Location played
+                    <input type="radio" name="quizMode" value="location">
+                    <span class="checkmark radiomark"></span>
+                </label>
+                <label class="checkContainer">Motif
+                    <input type="radio" name="quizMode" value="motif">
+                    <span class="checkmark radiomark"></span>
+                </label>
+            </div>
+        </div>
+        <div id="diffWrapper">
+            <p>Difficulty:</p>
+            <div class="vertList" id="difficulty">
+                <label class="checkContainer">Easy
+                    <input type="radio" name="difficulty" value="easy">
+                    <span class="checkmark radiomark"></span>
+                </label>
+                <label class="checkContainer">Medium
+                    <input type="radio" name="difficulty" value="medium" checked="checked">
+                    <span class="checkmark radiomark"></span>
+                </label>
+                <label class="checkContainer">Hard
+                    <input type="radio" name="difficulty" value="hard">
+                    <span class="checkmark radiomark"></span>
+                </label>
+            </div>
+        </div>
+    </form>
+    <form id="roundWrapper">
+        <div id="custRounds">
+            <p>Rounds:</p>
+            <div class="numController">
+                <button type="button" class="numController" value="decrease"
+                onclick="numController(this, false, 5, 1, 999)"></button>
+                <input type="number" class="numController" id="rounds" value="30">
+                <button type="button" class="numController" value="increase"
+                onclick="numController(this, true, 5, 1, 999)"></button>
+            </div>
+        </div>
+        <div>
+            <p>Full track list</p>
+            <label class="switch">
+                <input type="checkbox" id="fullTrackToggle" onclick="checkModesCompatible()">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </form>
+    <button class="next" onclick="runQuiz('deltarune', true, true, 'TOBY FOX')" type="submit">START</button>
+</div>
+
+<div class="main game deltarune">
+    <div id="pointDisplay"></div>
+    <small id="progress"><span>0</span>/XX</small>
+    <div class="infoDiv">
+        <h1 hidden>Track Name</h1>
+        <div style="background-color: #333333; width: 80px;">
+            <!-- embed player/control inserted here with JS -->
+        </div>
+        <div id="player" style="padding: 0; height: 0; width: 0"></div> <!-- youtube audio player -->
+        <audio src="/music/deltarune/AUDIO_DRONE.ogg" loop></audio> <!-- ogg audio player -->
+        <p id="prompt">What is the name of this track?</p>
+        <p id="feedback" hidden>Correct answers: </p>
+    </div>
+    <div id="answers">
+        <button class="choice">Loading...</button>
+        <button class="choice">Loading...</button>
+        <button class="choice">Loading...</button>
+    </div>
+    <label id="gameTextEntry" style="display: none">
+        <textarea autocomplete="off" spellcheck="false" placeholder="Type answer here..."></textarea>
+        <button></button>
+    </label>
+<!--    <p id="feedback" hidden></p>-->
+    <button class="next" hidden>NEXT</button>
+</div>
+
+<div class="main results deltarune">
+    <div id="results">
+        <div style="grid-area: points-box; min-width: 150px">
+            <p>Points scored:</p>
+            <h1 id="points">0</h1>
+        </div>
+        <div style="grid-area: accuracy-box">
+            <p>Accuracy:</p>
+            <h1 id="accuracy" style="margin-bottom: 0">0</h1>
+        </div>
+        <div id="rankDiv">
+            <p>RANK:<br></p>
+            <h2 style="opacity: 0">Z</h2>
+            <h2 id="rank" hidden>Z</h2>
+        </div>
+    </div>
+    <button class="next" hidden>RETURN</button>
+</div>
+<small>Concept artwork by Temmie Chang</small>
+
+<div id="transition" style="background-color: #232460"></div>
+
+</body>
+</html>
