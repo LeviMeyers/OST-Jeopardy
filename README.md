@@ -27,13 +27,15 @@ aspect of the song like name, location played, or musical leitmotif. Javascript
 arrays and async functions are used heavily for organization and timing.
 
 Currently working on:
-- Implementing UNDERTALE
+- Implementing Hollow Knight
+- Various bug fixes/extra features
 
 <br>
 
 Most song info is sourced directly from these websites
 with minor tweaks:
 - [Deltarune Wiki ](https://deltarune.wiki/)
+- [Undertale Wiki ](https://undertale.wiki/)
 
 Many thanks to the dedicated wiki editors who make quality documentation
 available for public use. Without them, this project would be extremely
