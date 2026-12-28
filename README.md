@@ -12,8 +12,8 @@ handwritten.
 
 ### Current soundtracks:
 - DELTARUNE
-### Planned soundtracks:
 - UNDERTALE
+### Planned soundtracks:
 - Hollow Knight
 - ULTRAKILL
 - Deepwoken
